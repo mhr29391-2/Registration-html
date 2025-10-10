@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout from GitHub') {
             steps {
                 echo 'Fetching HTML project from GitHub...'
-                git branch: 'main',
+                git branch: 'master',
                     url: 'https://github.com/mhr29391-2/ProjectJenkins.git'
             }
         }
