@@ -2,19 +2,41 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Checkout from GitHub') {
             steps {
-                echo 'Bulding the app'
+                echo 'Fetching HTML project from GitHub...'
+                git branch: 'main',
+                    url: 'https://github.com/mhr29391-2/ProjectJenkins.git'
             }
         }
-        stage('Test') {
+
+        stage('Validate HTML') {
             steps {
-                echo 'Run Tests'
+                echo 'Checking HTML files...'
+                bat 'dir *.html'
             }
         }
+
         stage('Deploy') {
             steps {
-                echo 'Deploying the app'
+                echo 'Deploying HTML file for lab experiment...'
+                // For demo, copy files to a temp folder
+                bat 'if not exist C:\\temp\\jntuh-lab-deploy mkdir C:\\temp\\jntuh-lab-deploy'
+                bat 'copy *.html C:\\temp\\jntuh-lab-deploy\\'
+            }
+        }
+
+        stage('Publish Report') {
+            steps {
+                echo 'Publishing HTML file for viewing inside Jenkins...'
+                publishHTML([
+                    allowMissing: false,
+                    alwaysLinkToLastBuild: true,
+                    keepAll: true,
+                    reportDir: '.',          // current workspace
+                    reportFiles: 'Registration.html', // change if your file has a different name
+                    reportName: 'Lab HTML Report'
+                    ])
             }
         }
     }
