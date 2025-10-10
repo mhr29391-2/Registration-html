@@ -34,7 +34,7 @@ pipeline {
                     alwaysLinkToLastBuild: true,
                     keepAll: true,
                     reportDir: '.',          // current workspace
-                    reportFiles: 'Registration.html', // change if your file has a different name
+                    reportFiles: 'Registration form.html', // change if your file has a different name
                     reportName: 'Lab HTML Report'
                     ])
             }
